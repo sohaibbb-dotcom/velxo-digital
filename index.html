@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Velxo Digital | Premium Websites for Melbourne Plumbers</title>
-<meta name="description" content="Velxo Digital builds premium 3D websites that convert leads into jobs for Melbourne plumbing businesses. Guaranteed 60-minute response. $500 deposit to start.">
+<title>Velxo Digital | Premium Websites for Melbourne Tradespeople</title>
+<meta name="description" content="Velxo Digital builds premium 3D websites that convert leads into jobs for Melbourne plumbers and electricians. Guaranteed 60-minute response. $500 deposit to start.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
@@ -550,48 +550,49 @@ section {
   .swatch-circle { width: 52px; height: 52px; }
 }
 
-/* ── OUR WORK ── */
-.work { position: relative; overflow: hidden; }
-.work-inner {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 60px;
+/* ── PORTFOLIO SLIDER ── */
+.work {
+  position: relative;
+  overflow: hidden;
+  background: var(--navy-mid);
+}
+.portfolio-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+.portfolio-header .section-sub {
+  margin: 0 auto;
+  text-align: center;
+}
+.slider-wrap {
+  position: relative;
+  max-width: 960px;
+  margin: 0 auto;
+  user-select: none;
+}
+.slide {
+  display: none;
+  flex-direction: column;
   align-items: center;
+  gap: 28px;
 }
-.work-info .section-sub { margin-bottom: 32px; }
-.work-tags {
+.slide.active {
   display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 32px;
+  animation: slideIn 0.45s ease;
 }
-.tag {
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
-  border-radius: 100px;
-  padding: 6px 16px;
-  font-size: 0.8rem;
-  color: var(--white-70);
-  font-weight: 500;
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(24px); }
+  to   { opacity: 1; transform: translateX(0); }
 }
-.work-screen { position: relative; }
-.browser-chrome {
+.slide-browser {
+  width: 100%;
   background: var(--navy-light);
   border: 1px solid var(--glass-border);
   border-radius: 14px;
   overflow: hidden;
-  box-shadow:
-    0 40px 80px rgba(0,0,0,0.5),
-    0 0 0 1px rgba(255,255,255,0.05),
-    0 0 60px rgba(0,168,255,0.1);
-  transform: perspective(1000px) rotateY(-4deg) rotateX(2deg);
-  transition: transform 0.4s ease;
-  max-width: 100%;
+  box-shadow: 0 40px 80px rgba(0,0,0,0.5), 0 0 60px rgba(0,168,255,0.08);
 }
-.browser-chrome:hover {
-  transform: perspective(1000px) rotateY(-1deg) rotateX(1deg);
-}
-.browser-bar {
+.slide-bar {
   padding: 12px 16px;
   display: flex;
   align-items: center;
@@ -604,7 +605,7 @@ section {
 .browser-dots span:nth-child(1) { background: #ff5f57; }
 .browser-dots span:nth-child(2) { background: #febc2e; }
 .browser-dots span:nth-child(3) { background: #28c840; }
-.browser-url {
+.slide-url {
   flex: 1;
   background: var(--navy);
   border-radius: 6px;
@@ -616,147 +617,110 @@ section {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.site-preview {
+.slide-open-btn {
+  margin-left: auto;
+  font-size: 0.78rem;
+  color: var(--blue);
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  transition: color 0.2s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.slide-open-btn:hover { color: #33bbff; }
+.slide-iframe-wrap {
+  position: relative;
   width: 100%;
-  aspect-ratio: 16/10;
-  background: linear-gradient(135deg, #0a0f1e 0%, #0d1526 50%, #0a0f1e 100%);
-  position: relative;
   overflow: hidden;
+  background: var(--navy);
 }
-.preview-nav {
-  background: rgba(10,15,30,0.95);
-  padding: 10px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid rgba(0,168,255,0.15);
+.slide-iframe-wrap iframe {
+  display: block;
+  width: 1440px;
+  height: 900px;
+  transform-origin: top left;
+  border: none;
+  pointer-events: none;
 }
-.preview-nav-logo {
-  font-family: var(--font-head);
-  font-size: 0.9rem;
-  color: white;
-  letter-spacing: 0.05em;
-}
-.preview-nav-btn {
-  background: #00a8ff;
-  color: #0a0f1e;
-  font-size: 0.6rem;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 4px;
-  font-family: var(--font-body);
-}
-.preview-hero {
-  padding: 30px 20px 20px;
-  background: linear-gradient(135deg, #0a0f1e 0%, #0d1526 100%);
-  position: relative;
-  overflow: hidden;
-}
-.preview-hero::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 60% 80% at 80% 50%, rgba(0,168,255,0.1) 0%, transparent 70%);
-}
-.preview-badge {
-  background: rgba(0,168,255,0.15);
-  border: 1px solid rgba(0,168,255,0.3);
-  color: #00a8ff;
-  font-size: 0.5rem;
-  padding: 3px 8px;
-  border-radius: 100px;
-  display: inline-block;
-  margin-bottom: 8px;
-  font-family: var(--font-body);
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-.preview-h1 {
-  font-family: var(--font-head);
-  font-size: 1.5rem;
-  color: white;
-  line-height: 1;
-  margin-bottom: 8px;
-  letter-spacing: 0.02em;
-}
-.preview-h1 span { color: #00a8ff; }
-.preview-p {
-  font-size: 0.55rem;
-  color: rgba(255,255,255,0.65);
-  line-height: 1.6;
-  margin-bottom: 14px;
-  font-family: var(--font-body);
-  max-width: 160px;
-}
-.preview-btns { display: flex; gap: 6px; }
-.preview-btn-p {
-  background: #00a8ff;
-  color: #0a0f1e;
-  font-size: 0.55rem;
-  font-weight: 700;
-  padding: 5px 10px;
-  border-radius: 4px;
-  font-family: var(--font-body);
-}
-.preview-btn-s {
-  border: 1px solid rgba(255,255,255,0.2);
-  color: white;
-  font-size: 0.55rem;
-  font-weight: 600;
-  padding: 5px 10px;
-  border-radius: 4px;
-  font-family: var(--font-body);
-  background: rgba(255,255,255,0.05);
-}
-.preview-services {
-  background: #111d35;
-  padding: 16px 20px;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-}
-.preview-service-card {
-  background: rgba(255,255,255,0.05);
-  border: 1px solid rgba(0,168,255,0.15);
-  border-radius: 6px;
-  padding: 10px 8px;
+.slide-info {
   text-align: center;
+  padding-bottom: 16px;
 }
-.preview-service-icon { font-size: 0.9rem; margin-bottom: 4px; }
-.preview-service-title {
-  font-family: var(--font-head);
-  font-size: 0.55rem;
-  color: white;
-  letter-spacing: 0.05em;
-}
-.preview-service-sub {
-  font-size: 0.45rem;
-  color: rgba(255,255,255,0.45);
-  font-family: var(--font-body);
-  margin-top: 2px;
-}
-.work-results {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  margin-top: 32px;
-}
-.result-item {
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
-  border-radius: 10px;
-  padding: 16px 20px;
-  transition: border-color 0.3s;
-}
-.result-item:hover { border-color: rgba(0,168,255,0.4); }
-.result-num {
+.slide-info h3 {
   font-family: var(--font-head);
   font-size: 1.8rem;
-  color: var(--blue);
-  line-height: 1;
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+  color: var(--white);
 }
-.result-label { font-size: 0.78rem; color: var(--white-40); margin-top: 2px; }
+.slide-info p {
+  color: var(--white-70);
+  font-size: 0.97rem;
+  line-height: 1.6;
+  max-width: 520px;
+  margin: 0 auto;
+}
+/* Arrow buttons */
+.slider-arrow {
+  position: absolute;
+  top: calc(50% - 60px);
+  transform: translateY(-50%);
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  background: rgba(10,15,30,0.85);
+  backdrop-filter: blur(10px);
+  color: var(--white);
+  font-size: 1.6rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+  z-index: 10;
+}
+.slider-arrow:hover {
+  border-color: var(--blue);
+  background: var(--blue-glow);
+  transform: translateY(-50%) scale(1.08);
+}
+.slider-arrow.left  { left: -64px; }
+.slider-arrow.right { right: -64px; }
+/* Dots */
+.slider-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+.dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  border: none;
+  background: var(--white-10);
+  cursor: pointer;
+  transition: background 0.25s, transform 0.25s;
+  padding: 0;
+}
+.dot.active {
+  background: var(--blue);
+  transform: scale(1.35);
+}
+/* Responsive */
+@media (max-width: 1100px) {
+  .slider-arrow.left  { left: -8px; }
+  .slider-arrow.right { right: -8px; }
+  .slider-wrap { padding: 0 48px; }
+}
+@media (max-width: 600px) {
+  .slider-wrap { padding: 0 40px; }
+  .slider-arrow { width: 38px; height: 38px; font-size: 1.3rem; }
+  .slider-arrow.left  { left: -4px; }
+  .slider-arrow.right { right: -4px; }
+  .slide-info h3 { font-size: 1.4rem; }
+}
 
 /* ── COMPARISON TABLE ── */
 .compare-wrap {
@@ -1570,9 +1534,9 @@ footer {
   <div class="hero-bg"></div>
   <div class="hero-grid"></div>
   <div class="hero-content">
-    <div class="hero-badge">Melbourne's #1 Plumber Web Agency</div>
-    <h1>PREMIUM WEBSITES<br>FOR MELBOURNE<br><span class="blue">PLUMBERS</span></h1>
-    <p>We build 3D websites that convert leads into jobs. Guaranteed 60-minute response. Your competition won't know what hit them.</p>
+    <div class="hero-badge">Melbourne's #1 Trades Web Agency</div>
+    <h1>PREMIUM WEBSITES<br>FOR MELBOURNE<br><span class="blue">TRADES</span></h1>
+    <p>We build 3D websites that convert leads into jobs for plumbers and electricians. Guaranteed 60-minute response. Your competition won't know what hit them.</p>
     <div class="hero-actions">
       <a href="#contact" class="btn-primary">
         Book a 15-Min Call
@@ -1620,7 +1584,7 @@ footer {
     <div class="step reveal reveal-delay-1">
       <div class="step-num">01</div>
       <h3>STRATEGY CALL</h3>
-      <p>We jump on a 15-minute call to understand your business, your target suburbs, your services, and what makes you different from every other plumber in Melbourne.</p>
+      <p>We jump on a 15-minute call to understand your business, your target suburbs, your services, and what makes you different from every other plumber or electrician in Melbourne.</p>
       <span class="step-tag">15 Minutes</span>
     </div>
     <div class="step reveal reveal-delay-2">
@@ -1683,81 +1647,60 @@ footer {
   </div>
 </section>
 
-<!-- OUR WORK -->
+<!-- OUR WORK / PORTFOLIO SLIDER -->
 <section class="work" id="work">
-  <div class="work-inner">
-    <div class="work-info reveal">
-      <div class="section-label">Case Study</div>
-      <div class="divider"></div>
-      <h2 class="section-title">MELBOURNE PRO PLUMBING</h2>
-      <p class="section-sub">A full premium website build for a Melbourne-based emergency plumbing company. Custom dark theme, 3D depth, click-to-call on every screen — built entirely around their brand.</p>
-      <div class="work-tags">
-        <span class="tag">Custom Design</span>
-        <span class="tag">SEO Optimised</span>
-        <span class="tag">Mobile First</span>
-        <span class="tag">3D Effects</span>
-        <span class="tag">48hr Delivery</span>
+  <div class="portfolio-header reveal">
+    <div class="section-label">Our Work</div>
+    <div class="divider" style="margin: 14px auto 20px;"></div>
+    <h2 class="section-title">LIVE DEMO SITES</h2>
+    <p class="section-sub">See exactly what we build. These are live sites — browse them, experience the full thing.</p>
+  </div>
+
+  <div class="slider-wrap reveal reveal-delay-1">
+    <!-- Slide 1: Plumbing -->
+    <div class="slide active" id="slide-0">
+      <div class="slide-browser">
+        <div class="slide-bar">
+          <div class="browser-dots"><span></span><span></span><span></span></div>
+          <div class="slide-url">melbourne-pro-plumbing.vercel.app</div>
+          <a href="https://melbourne-pro-plumbing.vercel.app" target="_blank" rel="noopener" class="slide-open-btn">Open ↗</a>
+        </div>
+        <div class="slide-iframe-wrap" id="iframeWrap0">
+          <iframe src="https://melbourne-pro-plumbing.vercel.app" loading="lazy" title="Melbourne Pro Plumbing Demo Site"></iframe>
+        </div>
       </div>
-      <div class="work-results">
-        <div class="result-item">
-          <div class="result-num">48H</div>
-          <div class="result-label">From call to live site</div>
-        </div>
-        <div class="result-item">
-          <div class="result-num">100%</div>
-          <div class="result-label">Mobile optimised</div>
-        </div>
-        <div class="result-item">
-          <div class="result-num">3D</div>
-          <div class="result-label">Depth & animations</div>
-        </div>
-        <div class="result-item">
-          <div class="result-num">SEO</div>
-          <div class="result-label">Built-in from day one</div>
-        </div>
+      <div class="slide-info">
+        <h3>Melbourne Pro Plumbing</h3>
+        <p>Emergency plumbing — dark navy + electric blue, 3D depth, click-to-call built for maximum conversions.</p>
       </div>
     </div>
-    <div class="work-screen reveal reveal-delay-2">
-      <div class="browser-chrome">
-        <div class="browser-bar">
-          <div class="browser-dots">
-            <span></span><span></span><span></span>
-          </div>
-          <div class="browser-url">melbourneproplumbing.com.au</div>
+
+    <!-- Slide 2: Electrical -->
+    <div class="slide" id="slide-1">
+      <div class="slide-browser">
+        <div class="slide-bar">
+          <div class="browser-dots"><span></span><span></span><span></span></div>
+          <div class="slide-url">melbourne-pro-electrical.vercel.app</div>
+          <a href="https://melbourne-pro-electrical.vercel.app" target="_blank" rel="noopener" class="slide-open-btn">Open ↗</a>
         </div>
-        <div class="site-preview">
-          <div class="preview-nav">
-            <div class="preview-nav-logo">MELBOURNE PRO PLUMBING</div>
-            <div class="preview-nav-btn">CALL NOW</div>
-          </div>
-          <div class="preview-hero">
-            <div class="preview-badge">⚡ 60-Minute Response Guaranteed</div>
-            <div class="preview-h1">MELBOURNE'S<br><span>#1 PLUMBERS</span></div>
-            <div class="preview-p">Emergency plumbing, blocked drains, hot water systems. Licensed & insured. Available 24/7.</div>
-            <div class="preview-btns">
-              <div class="preview-btn-p">📞 CALL NOW</div>
-              <div class="preview-btn-s">Our Services</div>
-            </div>
-          </div>
-          <div class="preview-services">
-            <div class="preview-service-card">
-              <div class="preview-service-icon">🚨</div>
-              <div class="preview-service-title">EMERGENCY</div>
-              <div class="preview-service-sub">24/7 Available</div>
-            </div>
-            <div class="preview-service-card">
-              <div class="preview-service-icon">🚿</div>
-              <div class="preview-service-title">DRAINS</div>
-              <div class="preview-service-sub">Blocked & CCTV</div>
-            </div>
-            <div class="preview-service-card">
-              <div class="preview-service-icon">🔥</div>
-              <div class="preview-service-title">HOT WATER</div>
-              <div class="preview-service-sub">All Systems</div>
-            </div>
-          </div>
+        <div class="slide-iframe-wrap" id="iframeWrap1">
+          <iframe src="https://melbourne-pro-electrical.vercel.app" loading="lazy" title="Melbourne Pro Electrical Demo Site"></iframe>
         </div>
       </div>
+      <div class="slide-info">
+        <h3>Melbourne Pro Electrical</h3>
+        <p>Residential & commercial electrical — bold, high-converting design built to win jobs 24/7.</p>
+      </div>
+    </div>
+
+    <!-- Arrows -->
+    <button class="slider-arrow left" id="slidePrev" aria-label="Previous slide">&#8249;</button>
+    <button class="slider-arrow right" id="slideNext" aria-label="Next slide">&#8250;</button>
+
+    <!-- Dots -->
+    <div class="slider-dots" id="sliderDots">
+      <button class="dot active" data-index="0" aria-label="Slide 1"></button>
+      <button class="dot" data-index="1" aria-label="Slide 2"></button>
     </div>
   </div>
 </section>
@@ -1861,31 +1804,31 @@ footer {
       <ul class="plan-features">
         <li>
           <span class="feat-check blue"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
-          Premium 3D website — dark theme, mobile-first
+          Professional website that looks great on any phone or computer
         </li>
         <li>
           <span class="feat-check blue"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
-          AI chat widget — responds in under 60 seconds, 24/7
+          AI chat that talks to your customers 24/7 — even while you sleep
         </li>
         <li>
           <span class="feat-check blue"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
-          Instant lead notifications via SMS
+          You get a text the second someone enquires
         </li>
         <li>
           <span class="feat-check blue"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
-          Custom chat responses trained on their business
+          Chat bot set up specifically for your trade and services
         </li>
         <li>
           <span class="feat-check blue"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
-          Hosting and maintenance — we handle everything
+          We host and manage everything — you don't touch a thing
         </li>
         <li>
           <span class="feat-check blue"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
-          Monthly content updates
+          We keep your site fresh every month
         </li>
         <li>
           <span class="feat-check blue"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
-          Monthly chat report — leads captured
+          Monthly report showing how many leads your site captured
         </li>
       </ul>
       <a href="#contact" class="plan-cta blue-cta">Get Started</a>
@@ -1914,19 +1857,19 @@ footer {
         </li>
         <li>
           <span class="feat-check gold-c"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
-          Automated quote follow-up — chases leads automatically
+          Automatic follow-up texts sent to every lead — no manual chasing
         </li>
         <li>
           <span class="feat-check gold-c"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
-          Google review automation — grows reputation on autopilot
+          Automatically asks happy customers for Google reviews
         </li>
         <li>
           <span class="feat-check gold-c"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
-          White-label CRM dashboard — all leads in one place
+          Simple dashboard showing all your leads and bookings in one place
         </li>
         <li>
           <span class="feat-check gold-c"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
-          Monthly performance report — leads, bookings, reviews
+          Monthly report showing leads, bookings and reviews
         </li>
         <li>
           <span class="feat-check gold-c"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
@@ -1939,7 +1882,7 @@ footer {
   </div>
 
   <div class="roi-note reveal">
-    <p>💡 A Melbourne plumber charging <strong>$200/hr</strong> needs just <strong>2–3 extra jobs per month</strong> to cover the Full System cost entirely. Most clients report <strong>8–12 additional jobs</strong> in their first month.</p>
+    <p>💡 A plumber or electrician charging <strong>$200/hr</strong> only needs <strong>2–3 extra jobs a month</strong> to cover the cost entirely. Most of our clients get <strong>8–12 extra jobs</strong> in their first month.</p>
   </div>
 </section>
 
@@ -1977,13 +1920,13 @@ footer {
     <div class="reveal reveal-delay-2">
       <div class="section-label">About Velxo Digital</div>
       <div class="divider"></div>
-      <h2 class="section-title">WE KNOW PLUMBERS</h2>
-      <p>Velxo Digital builds premium websites that don't just look beautiful — they generate leads. We specialize in Melbourne plumbing companies because we understand their business.</p>
-      <p>We know that a plumber's website needs to do one thing above everything else: make the phone ring. That's why every site we build is engineered around conversions — click-to-call buttons, trust signals, fast loading, and copy that speaks directly to someone with a burst pipe at 11pm.</p>
-      <p>We're not a generic web agency. We don't build sites for cafes, gyms, or dentists. Just plumbers. And we're obsessed with being the best at it.</p>
+      <h2 class="section-title">WE KNOW TRADES</h2>
+      <p>Velxo Digital builds premium websites that don't just look beautiful — they generate leads. We specialize in Melbourne plumbers and electricians because we understand their business.</p>
+      <p>We know that a tradie's website needs to do one thing above everything else: make the phone ring. That's why every site we build is engineered around conversions — click-to-call buttons, trust signals, fast loading, and copy that speaks directly to someone with a burst pipe or blown fuse at 11pm.</p>
+      <p>We're not a generic web agency. We don't build sites for cafes, gyms, or dentists. Just tradespeople. And we're obsessed with being the best at it.</p>
       <div class="about-values">
         <span class="value-chip">Melbourne Local</span>
-        <span class="value-chip">Plumbing Specialists</span>
+        <span class="value-chip">Trades Specialists</span>
         <span class="value-chip">Results Focused</span>
         <span class="value-chip">48hr Delivery</span>
       </div>
@@ -2084,7 +2027,7 @@ footer {
 <footer>
   <div class="footer-logo">Velxo<span> Digital</span></div>
   <div style="display:flex;flex-direction:column;gap:6px;align-items:center;">
-    <p class="footer-copy">© 2025 Velxo Digital. Premium websites for Melbourne plumbers.</p>
+    <p class="footer-copy">© 2025 Velxo Digital. Premium websites for Melbourne tradespeople.</p>
     <a href="tel:+61466876324" style="display:inline-flex;align-items:center;gap:6px;color:var(--white-40);text-decoration:none;font-size:0.85rem;transition:color 0.2s;" onmouseover="this.style.color='var(--blue)'" onmouseout="this.style.color='var(--white-40)'">
       <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.8a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
       +61 466 876 324
@@ -2175,6 +2118,49 @@ if (contactForm) {
 const spinStyle = document.createElement('style');
 spinStyle.textContent = '@keyframes spin { to { transform: rotate(360deg); } }';
 document.head.appendChild(spinStyle);
+
+// ── PORTFOLIO SLIDER ──
+(function() {
+  const slides = document.querySelectorAll('.slide');
+  const dots   = document.querySelectorAll('.dot');
+  if (!slides.length) return;
+
+  let current = 0;
+  let timer;
+
+  function scaleIframes() {
+    document.querySelectorAll('.slide-iframe-wrap').forEach(wrap => {
+      const scale = wrap.offsetWidth / 1440;
+      wrap.style.height = Math.round(900 * scale) + 'px';
+      wrap.querySelectorAll('iframe').forEach(f => {
+        f.style.transform = 'scale(' + scale + ')';
+      });
+    });
+  }
+  scaleIframes();
+  window.addEventListener('resize', scaleIframes);
+
+  function goTo(index) {
+    slides[current].classList.remove('active');
+    dots[current].classList.remove('active');
+    current = (index + slides.length) % slides.length;
+    slides[current].classList.add('active');
+    dots[current].classList.add('active');
+    scaleIframes();
+    resetTimer();
+  }
+
+  function resetTimer() {
+    clearInterval(timer);
+    timer = setInterval(() => goTo(current + 1), 4000);
+  }
+
+  document.getElementById('slidePrev').addEventListener('click', () => goTo(current - 1));
+  document.getElementById('slideNext').addEventListener('click', () => goTo(current + 1));
+  dots.forEach(dot => dot.addEventListener('click', () => goTo(+dot.dataset.index)));
+
+  resetTimer();
+})();
 </script>
 </body>
 </html>
