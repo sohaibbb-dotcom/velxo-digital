@@ -576,6 +576,71 @@ input.invalid { border-color: #ff5f57 !important; background: rgba(255,95,87,0.0
 }
 .stripe-note::before { content: '🔒'; font-size: 0.85rem; }
 
+/* ── COLOUR SCHEME PICKER ── */
+.colour-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.colour-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 10px;
+  background: rgba(255,255,255,0.03);
+  border: 1.5px solid var(--glass-border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, transform 0.15s;
+  user-select: none;
+  text-align: center;
+}
+.colour-card:hover {
+  border-color: var(--blue-border);
+  background: var(--blue-glow);
+  transform: translateY(-2px);
+}
+.colour-card.selected {
+  border-color: var(--blue);
+  background: var(--blue-glow);
+  box-shadow: 0 0 0 1px var(--blue), 0 0 16px rgba(0,168,255,0.2);
+}
+.colour-circles {
+  display: flex;
+  gap: 0;
+  border-radius: 50px;
+  overflow: hidden;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border: 1.5px solid rgba(255,255,255,0.12);
+}
+.colour-half {
+  width: 50%;
+  height: 100%;
+}
+.colour-name {
+  font-size: 0.73rem;
+  color: var(--white-70);
+  line-height: 1.35;
+  transition: color 0.2s;
+}
+.colour-card.selected .colour-name { color: var(--white); }
+.colour-card.selected .colour-check {
+  display: flex;
+}
+.colour-check {
+  display: none;
+  width: 18px; height: 18px;
+  background: var(--blue);
+  border-radius: 50%;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.colour-check svg { width: 10px; height: 10px; stroke: var(--navy); stroke-width: 3; fill: none; }
+
 /* ── RESPONSIVE ── */
 @media (max-width: 600px) {
   body { padding: 24px 12px 60px; }
@@ -583,6 +648,7 @@ input.invalid { border-color: #ff5f57 !important; background: rgba(255,95,87,0.0
   .steps-container { padding: 0 20px 24px; }
   .form-row { grid-template-columns: 1fr; }
   .checkbox-grid { grid-template-columns: 1fr; }
+  .colour-grid { grid-template-columns: repeat(2, 1fr); }
   .success-screen { padding: 40px 20px 36px; }
   .card { border-radius: 16px; }
   .pay-btn { font-size: 1rem; padding: 16px 20px; }
@@ -694,6 +760,12 @@ input.invalid { border-color: #ff5f57 !important; background: rgba(255,95,87,0.0
         <span class="error-msg" id="err-ownerName">Please enter the contact name.</span>
       </div>
 
+      <div class="form-group">
+        <label>Trade License Number <span style="color:var(--white-40);font-weight:400;">(optional)</span></label>
+        <div class="helper">Your state-issued trade license number — optional but recommended.</div>
+        <input type="text" id="tradeLicense" placeholder="e.g. VIC Plumbing License No. or Electrical License No." style="margin-top:6px;">
+      </div>
+
       <div class="btn-row">
         <button class="btn-next" onclick="nextStep(1)">
           Next — Your Services
@@ -783,6 +855,64 @@ input.invalid { border-color: #ff5f57 !important; background: rgba(255,95,87,0.0
             <div class="file-list" id="photosFileList"></div>
           </div>
         </div>
+      </div>
+
+      <div class="form-divider"></div>
+
+      <!-- Brand Preferences -->
+      <div class="form-group">
+        <label>Choose Your Preferred Color Scheme <span class="req">*</span></label>
+        <div class="colour-grid" id="colourGrid">
+          <div class="colour-card selected" data-colour="Dark Navy + Electric Blue" onclick="selectColour(this)">
+            <div class="colour-circles">
+              <div class="colour-half" style="background:#0a0f1e;"></div>
+              <div class="colour-half" style="background:#00a8ff;"></div>
+            </div>
+            <div class="colour-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="colour-name">Dark Navy + Electric Blue</div>
+          </div>
+          <div class="colour-card" data-colour="Black + Orange Fire" onclick="selectColour(this)">
+            <div class="colour-circles">
+              <div class="colour-half" style="background:#0d0d0d;"></div>
+              <div class="colour-half" style="background:#ff6b1a;"></div>
+            </div>
+            <div class="colour-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="colour-name">Black + Orange Fire</div>
+          </div>
+          <div class="colour-card" data-colour="White + Forest Green" onclick="selectColour(this)">
+            <div class="colour-circles">
+              <div class="colour-half" style="background:#f0f0f0;"></div>
+              <div class="colour-half" style="background:#2d7a3a;"></div>
+            </div>
+            <div class="colour-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="colour-name">White + Forest Green</div>
+          </div>
+          <div class="colour-card" data-colour="Dark + Gold Luxury" onclick="selectColour(this)">
+            <div class="colour-circles">
+              <div class="colour-half" style="background:#1a1a2e;"></div>
+              <div class="colour-half" style="background:#d4a017;"></div>
+            </div>
+            <div class="colour-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="colour-name">Dark + Gold Luxury</div>
+          </div>
+          <div class="colour-card" data-colour="Light Grey + Deep Red" onclick="selectColour(this)">
+            <div class="colour-circles">
+              <div class="colour-half" style="background:#e0e0e0;"></div>
+              <div class="colour-half" style="background:#c0392b;"></div>
+            </div>
+            <div class="colour-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="colour-name">Light Grey + Deep Red</div>
+          </div>
+          <div class="colour-card" data-colour="White + Royal Blue" onclick="selectColour(this)">
+            <div class="colour-circles">
+              <div class="colour-half" style="background:#f5f5f5;"></div>
+              <div class="colour-half" style="background:#2952a3;"></div>
+            </div>
+            <div class="colour-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="colour-name">White + Royal Blue</div>
+          </div>
+        </div>
+        <div class="helper" style="margin-top:10px;">Don't worry — we can adjust this after seeing your brand.</div>
       </div>
 
       <div class="btn-row">
@@ -998,6 +1128,14 @@ function handleFiles(input, listId) {
   z.addEventListener('dragover', e => { e.preventDefault(); z.classList.add('dragover'); });
   ['dragleave','drop'].forEach(ev => z.addEventListener(ev, () => z.classList.remove('dragover')));
 });
+
+// ── COLOUR SCHEME ──
+let selectedColour = 'Dark Navy + Electric Blue';
+function selectColour(card) {
+  document.querySelectorAll('.colour-card').forEach(c => c.classList.remove('selected'));
+  card.classList.add('selected');
+  selectedColour = card.dataset.colour;
+}
 
 // Checkbox styling
 document.querySelectorAll('.cb-item input[type="checkbox"]').forEach(cb => {
