@@ -576,6 +576,63 @@ input.invalid { border-color: #ff5f57 !important; background: rgba(255,95,87,0.0
 }
 .stripe-note::before { content: '🔒'; font-size: 0.85rem; }
 
+/* ── DECLARATION ── */
+.declaration-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+  padding: 16px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  transition: border-color 0.2s, background 0.2s;
+  font-weight: 400;
+}
+.declaration-label:hover {
+  border-color: var(--blue-border);
+  background: var(--blue-glow);
+}
+.declaration-label.decl-checked {
+  border-color: var(--blue-border);
+  background: var(--blue-glow);
+}
+.declaration-label span {
+  font-size: 0.8rem;
+  color: var(--white-40);
+  line-height: 1.6;
+  transition: color 0.2s;
+}
+.declaration-label.decl-checked span { color: var(--white-70); }
+.decl-checkbox {
+  width: 20px; height: 20px;
+  border: 2px solid var(--glass-border);
+  border-radius: 5px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s, background 0.2s;
+  background: transparent;
+}
+.declaration-label.decl-checked .decl-checkbox {
+  background: var(--blue);
+  border-color: var(--blue);
+}
+#declTick {
+  width: 11px; height: 11px;
+  stroke: var(--navy);
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 0.15s, transform 0.15s;
+}
+.declaration-label.decl-checked #declTick {
+  opacity: 1;
+  transform: scale(1);
+}
+.declaration-label.decl-error { border-color: #ff5f57; }
+
 /* ── COLOUR SCHEME PICKER ── */
 .colour-grid {
   display: grid;
@@ -958,6 +1015,19 @@ input.invalid { border-color: #ff5f57 !important; background: rgba(255,95,87,0.0
         <textarea id="notes" placeholder="Any specific design preferences, competitor sites you like, things to avoid..."></textarea>
       </div>
 
+      <!-- Declaration -->
+      <div class="form-group" style="margin-top:8px;">
+        <label class="declaration-label" id="declarationLabel" onclick="toggleDeclaration()">
+          <div class="decl-checkbox" id="declCheckbox">
+            <svg id="declTick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <span>
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="vertical-align:-1px;margin-right:4px;flex-shrink:0;opacity:0.7;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>I confirm that the business information, licence/registration details, and claims I have provided are accurate, current, and authorised for use on my website and marketing materials.
+          </span>
+        </label>
+        <span class="error-msg" id="err-declaration">Please confirm your declaration before submitting.</span>
+      </div>
+
       <div class="btn-row">
         <button class="btn-back" onclick="prevStep(3)">
           <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
@@ -1083,10 +1153,16 @@ function validateStep2() {
 }
 
 function validateStep3() {
+  let ok = true;
   clearErr('proofFile');
   const f = document.getElementById('proofFile');
-  if (!f.files || !f.files.length) { setErr('proofFile', 'Please upload a proof of address document.'); return false; }
-  return true;
+  if (!f.files || !f.files.length) { setErr('proofFile', 'Please upload a proof of address document.'); ok = false; }
+  if (!declarationChecked) {
+    document.getElementById('declarationLabel').classList.add('decl-error');
+    document.getElementById('err-declaration').classList.add('show');
+    ok = false;
+  }
+  return ok;
 }
 
 // ── NAVIGATION ──
@@ -1128,6 +1204,16 @@ function handleFiles(input, listId) {
   z.addEventListener('dragover', e => { e.preventDefault(); z.classList.add('dragover'); });
   ['dragleave','drop'].forEach(ev => z.addEventListener(ev, () => z.classList.remove('dragover')));
 });
+
+// ── DECLARATION ──
+let declarationChecked = false;
+function toggleDeclaration() {
+  declarationChecked = !declarationChecked;
+  const lbl = document.getElementById('declarationLabel');
+  lbl.classList.toggle('decl-checked', declarationChecked);
+  lbl.classList.remove('decl-error');
+  document.getElementById('err-declaration').classList.remove('show');
+}
 
 // ── COLOUR SCHEME ──
 let selectedColour = 'Dark Navy + Electric Blue';
