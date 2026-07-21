@@ -633,6 +633,22 @@ input.invalid { border-color: #ff5f57 !important; background: rgba(255,95,87,0.0
 }
 .declaration-label.decl-error { border-color: #ff5f57; }
 
+/* ── FIXED PACKAGE CARD (preview mode) ── */
+.pkg-fixed-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  border: 1.5px solid var(--blue-border);
+  border-radius: 12px;
+  background: var(--blue-glow);
+  box-shadow: 0 0 0 1px var(--blue), 0 0 20px rgba(0,168,255,0.12);
+}
+.pkg-fixed-icon {
+  font-size: 1.6rem;
+  flex-shrink: 0;
+}
+
 /* ── COLOUR SCHEME PICKER ── */
 .colour-grid {
   display: grid;
@@ -751,8 +767,8 @@ input.invalid { border-color: #ff5f57 !important; background: rgba(255,95,87,0.0
       <h2 class="step-heading">Business Details</h2>
       <p class="step-sub">Let's start with your business info so we can set everything up correctly.</p>
 
-      <!-- Package selection -->
-      <div class="form-group">
+      <!-- Package selection (standard mode) -->
+      <div class="form-group" id="pkgSelectGroup">
         <label>Which package are you signing up for? <span class="req">*</span></label>
         <div class="pkg-options">
           <label class="pkg-label" id="pkg-standard" onclick="selectPackage('standard')">
@@ -775,6 +791,19 @@ input.invalid { border-color: #ff5f57 !important; background: rgba(255,95,87,0.0
           </label>
         </div>
         <span class="error-msg" id="err-package">Please select a package.</span>
+      </div>
+
+      <!-- Fixed package (preview/meta mode) -->
+      <div class="form-group" id="pkgFixedGroup" style="display:none;">
+        <label>Your Selected Package</label>
+        <div class="pkg-fixed-card">
+          <div class="pkg-fixed-icon">⚡</div>
+          <div class="pkg-info">
+            <div class="pkg-name" style="font-size:1.25rem;">Velxo AI Growth System</div>
+            <div class="pkg-price">Everything you need to turn your website into a lead machine</div>
+          </div>
+          <span class="pkg-badge blue">Included</span>
+        </div>
       </div>
 
       <div class="form-divider"></div>
@@ -1080,6 +1109,14 @@ input.invalid { border-color: #ff5f57 !important; background: rgba(255,95,87,0.0
 </div><!-- /card -->
 
 <script>
+// ── SOURCE MODE INIT ──
+const isMetaMode = new URLSearchParams(window.location.search).get('source') === 'meta';
+if (isMetaMode) {
+  document.getElementById('pkgSelectGroup').style.display = 'none';
+  document.getElementById('pkgFixedGroup').style.display = 'block';
+  selectedPackage = 'full'; // maps to Full System completion link
+}
+
 const STRIPE_DEPOSIT_LINK = 'https://buy.stripe.com/4gM14f2V6g5TaO1g2U4sE02';
 const STRIPE_COMPLETION = {
   standard: 'https://buy.stripe.com/6oU6ozgLW06V8FT4kc4sE03',
@@ -1140,8 +1177,10 @@ function isEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
 
 function validateStep1() {
   let ok = true;
-  if (!selectedPackage) { document.getElementById('err-package').classList.add('show'); ok = false; }
-  else document.getElementById('err-package').classList.remove('show');
+  if (!isMetaMode) {
+    if (!selectedPackage) { document.getElementById('err-package').classList.add('show'); ok = false; }
+    else document.getElementById('err-package').classList.remove('show');
+  }
 
   ['businessName','abn','businessAddress','businessPhone','businessEmail','ownerName'].forEach(f => clearErr(f));
 
@@ -1249,7 +1288,11 @@ function submitForm() {
   document.getElementById('payBtn').href = STRIPE_DEPOSIT_LINK;
   document.getElementById('completionBtn').href = isPkg ? STRIPE_COMPLETION.standard : STRIPE_COMPLETION.full;
 
-  if (isPkg) {
+  if (isMetaMode) {
+    document.getElementById('pkgSummaryName').textContent  = 'Velxo AI Growth System';
+    document.getElementById('pkgSummaryPrice').textContent = 'Everything you need to turn your website into a lead machine';
+    document.getElementById('pkgIcon').textContent         = '⚡';
+  } else if (isPkg) {
     document.getElementById('pkgSummaryName').textContent  = 'Standard Package';
     document.getElementById('pkgSummaryPrice').textContent = '$997 setup + $397/month';
     document.getElementById('pkgIcon').textContent         = '⚡';
