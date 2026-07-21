@@ -1062,18 +1062,28 @@ input.invalid { border-color: #ff5f57 !important; background: rgba(255,95,87,0.0
       <div class="pay-label">Complete Your Payment</div>
       <a class="pay-btn" id="payBtn" href="#" target="_blank" rel="noopener">
         <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
-        Pay Now &amp; Lock In Your Spot
+        Pay $500 Deposit to Secure Your Spot
       </a>
       <p class="stripe-note">You'll receive a receipt and confirmation email from Stripe immediately after payment.</p>
+
+      <div style="width:100%;max-width:440px;margin-top:16px;padding-top:16px;border-top:1px solid var(--glass-border);">
+        <div class="pay-label" style="margin-bottom:10px;">Remaining Balance — Due on Delivery</div>
+        <a class="pay-btn" id="completionBtn" href="#" target="_blank" rel="noopener" style="background:transparent;color:var(--blue);border:1.5px solid var(--blue-border);box-shadow:none;font-size:0.95rem;padding:14px 20px;">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          Pay Remaining Balance
+        </a>
+        <p class="stripe-note" style="margin-top:10px;">This link becomes active once your site is ready for delivery.</p>
+      </div>
     </div>
   </div>
 
 </div><!-- /card -->
 
 <script>
-const STRIPE_LINKS = {
-  standard: 'https://buy.stripe.com/14AdR12V63j7g8l9Ew4sE00',
-  full:     'https://buy.stripe.com/28E28jfHS8Drf4h1804sE01'
+const STRIPE_DEPOSIT_LINK = 'https://buy.stripe.com/4gM14f2V6g5TaO1g2U4sE02';
+const STRIPE_COMPLETION = {
+  standard: 'https://buy.stripe.com/6oU6ozgLW06V8FT4kc4sE03',
+  full:     'https://buy.stripe.com/6oUdR1cvGg5Tf4h1804sE04'
 };
 
 let currentStep = 1;
@@ -1236,7 +1246,8 @@ function submitForm() {
   const isPkg    = selectedPackage === 'standard';
 
   document.getElementById('successName').textContent = `Thanks, ${firstName}! We've received everything.`;
-  document.getElementById('payBtn').href = isPkg ? STRIPE_LINKS.standard : STRIPE_LINKS.full;
+  document.getElementById('payBtn').href = STRIPE_DEPOSIT_LINK;
+  document.getElementById('completionBtn').href = isPkg ? STRIPE_COMPLETION.standard : STRIPE_COMPLETION.full;
 
   if (isPkg) {
     document.getElementById('pkgSummaryName').textContent  = 'Standard Package';
