@@ -633,20 +633,16 @@ input.invalid { border-color: #ff5f57 !important; background: rgba(255,95,87,0.0
 }
 .declaration-label.decl-error { border-color: #ff5f57; }
 
-/* ── FIXED PACKAGE CARD (preview mode) ── */
+/* ── FIXED PACKAGE CARD (meta mode) ── */
 .pkg-fixed-card {
   display: flex;
   align-items: center;
   gap: 16px;
   padding: 18px 20px;
-  border: 1.5px solid var(--blue-border);
+  border: 1.5px solid var(--gold-border);
   border-radius: 12px;
-  background: var(--blue-glow);
-  box-shadow: 0 0 0 1px var(--blue), 0 0 20px rgba(0,168,255,0.12);
-}
-.pkg-fixed-icon {
-  font-size: 1.6rem;
-  flex-shrink: 0;
+  background: var(--gold-glow);
+  box-shadow: 0 0 0 1px rgba(245,166,35,0.3), 0 0 20px rgba(245,166,35,0.08);
 }
 
 /* ── COLOUR SCHEME PICKER ── */
@@ -793,16 +789,19 @@ input.invalid { border-color: #ff5f57 !important; background: rgba(255,95,87,0.0
         <span class="error-msg" id="err-package">Please select a package.</span>
       </div>
 
-      <!-- Fixed package (preview/meta mode) -->
+      <!-- Locked package (meta mode — Full System only) -->
       <div class="form-group" id="pkgFixedGroup" style="display:none;">
         <label>Your Selected Package</label>
+        <p class="helper" style="margin-bottom:12px;">This is the complete system shown in your personalised business preview.</p>
         <div class="pkg-fixed-card">
-          <div class="pkg-fixed-icon">⚡</div>
-          <div class="pkg-info">
-            <div class="pkg-name" style="font-size:1.25rem;">Velxo AI Growth System</div>
-            <div class="pkg-price">Everything you need to turn your website into a lead machine</div>
+          <div class="pkg-radio" style="border-color:var(--gold);flex-shrink:0;">
+            <span style="width:10px;height:10px;border-radius:50%;background:var(--gold);display:block;"></span>
           </div>
-          <span class="pkg-badge blue">Included</span>
+          <div class="pkg-info">
+            <div class="pkg-name gold">Full System Package</div>
+            <div class="pkg-price">$1,497 setup + $497/month</div>
+          </div>
+          <span class="pkg-badge gold">Best Value</span>
         </div>
       </div>
 
@@ -1113,8 +1112,8 @@ input.invalid { border-color: #ff5f57 !important; background: rgba(255,95,87,0.0
 const isMetaMode = new URLSearchParams(window.location.search).get('source') === 'meta';
 if (isMetaMode) {
   document.getElementById('pkgSelectGroup').style.display = 'none';
-  document.getElementById('pkgFixedGroup').style.display = 'block';
-  selectedPackage = 'full'; // maps to Full System completion link
+  document.getElementById('pkgFixedGroup').style.display  = 'block';
+  selectedPackage = 'full';
 }
 
 const STRIPE_DEPOSIT_LINK = 'https://buy.stripe.com/4gM14f2V6g5TaO1g2U4sE02';
@@ -1288,10 +1287,10 @@ function submitForm() {
   document.getElementById('payBtn').href = STRIPE_DEPOSIT_LINK;
   document.getElementById('completionBtn').href = isPkg ? STRIPE_COMPLETION.standard : STRIPE_COMPLETION.full;
 
-  if (isMetaMode) {
-    document.getElementById('pkgSummaryName').textContent  = 'Velxo AI Growth System';
-    document.getElementById('pkgSummaryPrice').textContent = 'Everything you need to turn your website into a lead machine';
-    document.getElementById('pkgIcon').textContent         = '⚡';
+  if (isMetaMode || !isPkg) {
+    document.getElementById('pkgSummaryName').textContent  = 'Full System Package';
+    document.getElementById('pkgSummaryPrice').textContent = '$1,497 setup + $497/month';
+    document.getElementById('pkgIcon').textContent         = '🚀';
   } else if (isPkg) {
     document.getElementById('pkgSummaryName').textContent  = 'Standard Package';
     document.getElementById('pkgSummaryPrice').textContent = '$997 setup + $397/month';
